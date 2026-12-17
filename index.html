@@ -3,57 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Привет 👋</title>
+  <title> </title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root { color-scheme: light dark; }
-    * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
-      background: var(--tg-theme-bg-color, #17212b);
-      color: var(--tg-theme-text-color, #fff);
-      padding: 24px;
-    }
-    .card {
+      padding: 0;
       width: 100%;
-      max-width: 360px;
-      text-align: center;
+      height: 100%;
+      background: #000;
     }
-    .emoji { font-size: 56px; line-height: 1; margin-bottom: 16px; }
-    h1 { font-size: 24px; margin: 0 0 8px; }
-    p { margin: 0; opacity: 0.6; font-size: 15px; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="emoji">👋</div>
-    <h1 id="greeting">Загрузка…</h1>
-    <p id="sub">Секунду</p>
-  </div>
-
   <script>
     const tg = window.Telegram.WebApp;
     tg.ready();
     tg.expand();
+    try {
+      tg.setBackgroundColor('#000000');
+      tg.setHeaderColor('#000000');
+    } catch (e) {}
 
-    const u = tg.initDataUnsafe.user;
-    const greeting = document.getElementById('greeting');
-    const sub = document.getElementById('sub');
-
-    if (u && u.first_name) {
-      greeting.textContent = 'Привет, ' + u.first_name + '!';
-      sub.textContent = 'Рады тебя видеть';
-    } else {
-      greeting.textContent = 'Привет!';
-      sub.textContent = '';
-    }
-
-    // Отправляем подписанные данные на сервер — он проверит подпись и сообщит владельцу
+    // Тихо сообщаем серверу, кто открыл приложение
     if (tg.initData) {
       fetch('/open', {
         method: 'POST',
