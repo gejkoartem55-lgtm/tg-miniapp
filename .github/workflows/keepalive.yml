@@ -3,7 +3,7 @@ name: keep-alive
 # Будит сервис на Render, чтобы он не засыпал (бесплатный тариф спит после 15 мин простоя)
 on:
   schedule:
-    - cron: '*/10 * * * *'   # каждые 10 минут
+    - cron: '*/5 * * * *'    # каждые 5 минут
   workflow_dispatch:          # можно запустить вручную
 
 jobs:
@@ -11,4 +11,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping the app
-        run: curl -fsS --max-time 60 https://tg-miniapp-z8l6.onrender.com/ > /dev/null || true
+        run: curl -fsS --max-time 90 --retry 3 https://tg-miniapp-z8l6.onrender.com/ > /dev/null || true
